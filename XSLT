@@ -1,0 +1,27 @@
+	<xsl:template match="_EmployerNameDisclaimer|_Disclaimer">
+			<xsl:variable name="orig" select="."/>
+			<xsl:variable name="PStart">
+				<xsl:call-template name="replace-string">
+					<xsl:with-param name="text" select="$orig"/>
+					<xsl:with-param name="replace" select="'&lt;p&gt;'"/>
+					<xsl:with-param name="with" select="'&#xa;'"/>
+				</xsl:call-template>
+			</xsl:variable>
+			<xsl:variable name="PEnd">
+				<xsl:call-template name="replace-string">
+					<xsl:with-param name="text" select="$PStart"/>
+					<xsl:with-param name="replace" select="'&lt;/p&gt;'"/>
+					<xsl:with-param name="with" select="''"/>
+				</xsl:call-template>
+			</xsl:variable>
+			<xsl:variable name="brtag">
+				<xsl:call-template name="replace-string">
+					<xsl:with-param name="text" select="$PEnd"/>
+					<xsl:with-param name="replace" select="'&lt;br/&gt;'"/>
+					<xsl:with-param name="with" select="'&#xa;'"/>
+				</xsl:call-template>
+			</xsl:variable>
+			<xsl:copy>
+				<xsl:value-of select="$brtag"/>
+			</xsl:copy>
+    </xsl:template>
